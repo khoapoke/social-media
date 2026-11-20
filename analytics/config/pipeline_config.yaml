@@ -1,0 +1,21 @@
+seed: 42
+paths:
+  raw_dir: data/raw
+  bronze_dir: data/bronze
+  silver_dir: data/silver
+  gold_dir: data/gold
+  output_dir: data/output
+
+link_prediction:
+  num_nodes: 48
+  observed_ratio: 0.70
+  c_grid: [0.01, 0.1, 1.0, 10.0]
+  top_k_serve: 10
+  model_version: "logreg-6feat-v1"
+
+anomaly_detection:
+  n_estimators: 200
+  max_samples: "auto"
+  contamination: "auto"
+  max_fpr_guard: 0.08
+  model_version: "isoforest-13feat-v1"
