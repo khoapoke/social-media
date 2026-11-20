@@ -1,61 +1,61 @@
-src/
-├── app.ts
-├── server.ts
+be/
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── package.json              # Quản lý chung src/api & src/web
+├── tsconfig.json             # Project references (api + web)
+├── tsconfig.api.json
+├── tsconfig.web.json
+├── vite.config.ts
+├── vitest.config.ts
+├── be_docs/
+│   └── api/
+│       └── openapi.yaml
 │
-├── config/
-│   ├── env.ts
-│   ├── prisma.ts
-│   └── jwt.ts
-├── db/
-|   └── prisma/
-|
-|
-├── shared/
-│   ├── errors/
-│   ├── middleware/
-│   ├── utils/
-│   └── types/
+├── src/
+│   ├── api/                  # Backend API (Express 5 + TypeScript + Neo4j)
+│   │   ├── app.ts
+│   │   ├── server.ts
+│   │   ├── config/
+│   │   ├── db/neo4j/
+│   │   ├── shared/
+│   │   └── modules/
+│   │       ├── auth/
+│   │       ├── users/
+│   │       ├── friendships/
+│   │       ├── recommendations/
+│   │       ├── posts/
+│   │       ├── comments/
+│   │       ├── likes/
+│   │       ├── notifications/
+│   │       ├── reports/
+│   │       ├── admin/
+│   │       └── research/
+│   │
+│   └── web/                  # Frontend Web UI (Feature-based React + Vite + TS + Tailwind)
+│       ├── index.html
+│       ├── main.tsx
+│       ├── styles.css
+│       ├── app/
+│       ├── shared/
+│       └── features/
+│           ├── auth/
+│           ├── feed/
+│           ├── friends/
+│           ├── profile/
+│           ├── notifications/
+│           ├── admin/
+│           └── research/
 │
-├── modules/
-│   ├── auth/
-│   │   ├── auth.routes.ts
-│   │   ├── auth.controller.ts
-│   │   ├── auth.service.ts
-│   │   ├── auth.repository.ts
-│   │   └── auth.schema.ts
-│   │
-│   ├── users/
-│   │   ├── users.routes.ts
-│   │   ├── users.controller.ts
-│   │   ├── users.service.ts
-│   │   ├── users.repository.ts
-│   │   └── users.schema.ts
-│   │
-│   ├── profiles/
-│   │   ├── profiles.routes.ts
-│   │   ├── profiles.controller.ts
-│   │   ├── profiles.service.ts
-│   │   ├── profiles.repository.ts
-│   │   └── profiles.schema.ts
-│   │
-│   ├── friendships/
-│   │   ├── friendships.routes.ts
-│   │   ├── friendships.controller.ts
-│   │   ├── friendships.service.ts
-│   │   ├── friendships.repository.ts
-│   │   └── friendships.schema.ts
-│   │
-│   ├── posts/
-│   │   ├── posts.routes.ts
-│   │   ├── posts.controller.ts
-│   │   ├── posts.service.ts
-│   │   ├── posts.repository.ts
-│   │   └── posts.schema.ts
-│   │
-│   ├── comments/
-│   ├── likes/
-│   ├── feed/
-│   └── media/
+├── tests/
+│   ├── unit/
+│   └── integration/
 │
-|    
-└── generated/
+└── analytics/                # Big Data & ML (PySpark + Python .venv / Docker)
+    ├── README.md
+    ├── Dockerfile
+    ├── requirements.txt
+    ├── config/
+    ├── data/
+    ├── src/
+    └── tests/
