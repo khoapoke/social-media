@@ -1,6 +1,29 @@
 node_modules/
 .env
-
 dist/
-generated/
-/src/generated/prisma
+coverage/
+
+# Local project docs/agent configs
+.agents/
+.archives/
+
+# Neo4j local data
+neo4j-data/
+
+# Python / PySpark analytics
+analytics/.venv/
+analytics/venv/
+analytics/venv*/
+analytics/**/__pycache__/
+analytics/.pytest_cache/
+analytics/data/raw/
+analytics/data/bronze/
+analytics/data/silver/
+analytics/data/gold/
+analytics/data/output/
+*.parquet
+*.pyc
+
+*.tsbuildinfo
+
+
