@@ -2,7 +2,7 @@ import { Network } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useAsync } from "@/shared/hooks";
 import { formatPercent, formatScore } from "@/shared/lib/format";
-import { Card, CardTitle, Select } from "@/shared/ui";
+import { Badge, Card, CardTitle, Select } from "@/shared/ui";
 import { researchApi } from "../api";
 import type { ResearchSummaryResponse } from "../types";
 
@@ -21,6 +21,7 @@ export function LinkPredictionSection({
 
   const cn = linkPrediction.testMetrics.baseline_common_neighbors;
   const lr = linkPrediction.testMetrics.logistic_regression;
+  const split = linkPrediction.splitSummary;
 
   const toPct = (v: number | undefined) => Number(((v ?? 0) * 100).toFixed(1));
 
@@ -29,17 +30,50 @@ export function LinkPredictionSection({
     { metric: "Recall@5", CommonNeighbors: toPct(cn.recall_at_5), LogisticRegression: toPct(lr.recall_at_5) },
     { metric: "Recall@10", CommonNeighbors: toPct(cn.recall_at_10), LogisticRegression: toPct(lr.recall_at_10) },
     { metric: "ROC-AUC", CommonNeighbors: toPct(cn.roc_auc), LogisticRegression: toPct(lr.roc_auc) },
-    { metric: "Avg Precision", CommonNeighbors: toPct(cn.average_precision), LogisticRegression: toPct(lr.average_precision) },
+    {
+      metric: "Avg Precision",
+      CommonNeighbors: toPct(cn.average_precision),
+      LogisticRegression: toPct(lr.average_precision),
+    },
   ];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <Card padding="lg" className="lg:col-span-7 space-y-4">
-        <CardTitle icon={<Network className="w-5 h-5 text-indigo-600" />}>
+        <CardTitle
+          icon={<Network className="w-5 h-5 text-indigo-600" />}
+          actions={<Badge tone="violet">{linkPrediction.modelVersion}</Badge>}
+        >
           <span className="text-base">
             2. Dự đoán Liên kết: Logistic Regression (C={linkPrediction.selectedC}) vs Common Neighbors
           </span>
         </CardTitle>
+
+        {split.observed_edges !== undefined && (
+          <div className="flex flex-wrap gap-2 text-[11px] text-slate-600">
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100">
+              Cạnh quan sát (70%): <b>{split.observed_edges.toLocaleString("vi-VN")}</b>
+            </span>
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100">
+              Train (+/-):{" "}
+              <b>
+                {(split.train_pos ?? 0).toLocaleString("vi-VN")} / {(split.train_neg ?? 0).toLocaleString("vi-VN")}
+              </b>
+            </span>
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100">
+              Val (+/-):{" "}
+              <b>
+                {(split.val_pos ?? 0).toLocaleString("vi-VN")} / {(split.val_neg ?? 0).toLocaleString("vi-VN")}
+              </b>
+            </span>
+            <span className="px-2.5 py-1 rounded-lg bg-slate-100">
+              Test (+/-):{" "}
+              <b>
+                {(split.test_pos ?? 0).toLocaleString("vi-VN")} / {(split.test_neg ?? 0).toLocaleString("vi-VN")}
+              </b>
+            </span>
+          </div>
+        )}
 
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -72,7 +106,12 @@ export function LinkPredictionSection({
 
       <Card padding="lg" className="lg:col-span-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-bold text-sm text-slate-900">Tra cứu Top-10 Ứng viên theo Nút nguồn</h3>
+          <div>
+            <h3 className="font-bold text-sm text-slate-900">Tra cứu Top-10 Ứng viên theo Nút nguồn</h3>
+            <p className="text-[11px] text-slate-500">
+              Hiển thị {linkPrediction.serving.sampledNodesCount} nút đại diện trên đồ thị chuẩn
+            </p>
+          </div>
           <Select
             controlSize="sm"
             value={selectedNode}
@@ -81,7 +120,7 @@ export function LinkPredictionSection({
           >
             {linkPrediction.serving.availableNodes.map((n) => (
               <option key={n} value={n}>
-                Nút đồ thị #{n}
+                Nút #{n}
               </option>
             ))}
           </Select>
@@ -89,7 +128,7 @@ export function LinkPredictionSection({
 
         <div className="max-h-80 overflow-y-auto border border-slate-200 rounded-xl">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 sticky top-0">
               <tr>
                 <th className="p-2.5">Hạng</th>
                 <th className="p-2.5">Ứng viên</th>
