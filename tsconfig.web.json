@@ -14,7 +14,10 @@
     "isolatedModules": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/web/*"]
+    }
   },
   "include": ["src/web/**/*.ts", "src/web/**/*.tsx"],
   "exclude": ["node_modules", "dist", "src/api", "analytics"]

@@ -36,16 +36,17 @@ be/
 │       ├── index.html
 │       ├── main.tsx
 │       ├── styles.css
-│       ├── app/
-│       ├── shared/
+│       ├── app/              # App, router (lazy Admin/Research), guards
+│       ├── layouts/          # AuthLayout, UserLayout, AdminLayout (Sidebar)
+│       ├── shared/           # api, config, hooks, lib, types, ui
 │       └── features/
 │           ├── auth/
 │           ├── feed/
 │           ├── friends/
 │           ├── profile/
 │           ├── notifications/
-│           ├── admin/
-│           └── research/
+│           ├── admin/        # Dashboard, Anomalies, Users, Moderation, AuditLogs
+│           └── research/     # PySpark Medallion ETL, Link Prediction, Isolation Forest (Admin)
 │
 ├── tests/
 │   ├── unit/

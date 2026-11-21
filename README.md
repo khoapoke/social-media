@@ -44,8 +44,9 @@ Hệ thống mạng xã hội thông minh sử dụng **Neo4j** làm cơ sở d�
 │   │   └── modules/          # auth, users, friendships, recommendations, posts,
 │   │                         # comments, likes, notifications, reports, admin, research
 │   └── web/                  # Frontend Web UI (Feature-based React + Vite + TS + Tailwind)
-│       ├── app/              # App.tsx, Router, AuthContext
-│       ├── shared/           # apiClient (auto-refresh 401), MainLayout, types
+│       ├── app/              # App.tsx, router.tsx (lazy-load Admin), guards/
+│       ├── layouts/          # AuthLayout, UserLayout (Header), AdminLayout (Sidebar)
+│       ├── shared/           # api/ (auto-refresh 401), ui/, hooks/, lib/, config/, types/
 │       └── features/         # auth, feed, friends, profile, notifications, admin, research
 │
 ├── analytics/                # Phân hệ PySpark Big Data & ML (tách môi trường Python riêng)
@@ -119,6 +120,11 @@ npm run dev
 | `npm run analytics:test` | Chạy bộ kiểm thử tự động `pytest` trong container PySpark |
 
 > Muốn chạy `analytics/` bằng Python `.venv` cục bộ thay vì Docker, xem hướng dẫn tại [analytics/README.md](./analytics/README.md).
+
+### Quy ước kiến trúc Frontend (`src/web`)
+- Chiều phụ thuộc một chiều: **`app → layouts → features → shared`** (`shared` không phụ thuộc vào `features`, `layouts` hay `app`; các feature giao tiếp qua file `index.ts` công khai).
+- Dùng path alias **`@/`** trỏ tới `src/web/*` (cấu hình tại `tsconfig.web.json` & `vite.config.ts`).
+- Tách biệt hoàn toàn khu **User (`UserLayout`)** và **Admin (`AdminLayout` + `Research`, lazy-load qua `/admin/*`)**.
 
 ---
 
