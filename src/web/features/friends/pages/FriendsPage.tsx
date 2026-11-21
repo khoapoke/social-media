@@ -71,8 +71,8 @@ export function FriendsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Mạng lưới Bạn bè & Gợi ý Đồ thị"
-        description="Duyệt đồ thị Neo4j bậc 2 (Common Neighbors, Jaccard, Adamic–Adar) kết hợp điểm Logistic Regression từ PySpark"
+        title="Danh sách bạn bè"
+        description=""
         actions={
           <Tabs
             value={tab}
@@ -97,14 +97,14 @@ export function FriendsPage() {
         <>
           {tab === "suggestions" && (
             <div className="space-y-4">
-              {recMeta && (
+              {/* {recMeta && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <StatCard compact label="Tổng ứng viên đề xuất" value={recMeta.total} />
                   <StatCard compact tone="indigo" label="Đồ thị bậc 2 (Bạn chung)" value={recMeta.graphBasedCount} />
                   <StatCard compact tone="violet" label="Kết hợp ML (Logistic Reg)" value={recMeta.mlEnhancedCount} />
                   <StatCard compact tone="emerald" label="Dự phòng Cold-Start" value={recMeta.coldStartCount} />
                 </div>
-              )}
+              )} */}
 
               {suggestions.length === 0 ? (
                 <EmptyState>Hiện chưa có ứng viên gợi ý nào mới.</EmptyState>

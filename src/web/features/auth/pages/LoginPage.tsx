@@ -61,7 +61,7 @@ export function LoginPage() {
             autoComplete="username"
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
-            placeholder="minhan hoặc admin@weylume.local"
+            placeholder="minhan hoặc admin@T-SocialMK.local"
           />
         </Field>
 

@@ -33,7 +33,7 @@ export function LoadingState({ children = "Đang tải dữ liệu..." }: { chil
 }
 
 /** Dùng cho guard khi đang khôi phục phiên đăng nhập */
-export function FullPageLoader({ children = "Đang khôi phục phiên đăng nhập Weylume..." }: { children?: ReactNode }) {
+export function FullPageLoader({ children = "Đang khôi phục phiên đăng nhập T-SocialMK..." }: { children?: ReactNode }) {
   return (
     <div className="min-h-screen flex items-center justify-center gap-2 bg-slate-50 text-sm text-slate-500">
       <Loader2 className="w-4 h-4 animate-spin" />

@@ -35,7 +35,7 @@ export function RegisterPage() {
   return (
     <>
       <div className="mb-6">
-        <BrandLogo size="lg" title="Đăng ký Weylume" subtitle="Khởi tạo nút người dùng mới trên đồ thị Neo4j" />
+        <BrandLogo size="lg" title="Đăng ký T-SocialMK" subtitle="Khởi tạo nút người dùng mới trên đồ thị Neo4j" />
       </div>
 
       {error && (
@@ -75,7 +75,7 @@ export function RegisterPage() {
             autoComplete="email"
             value={form.email}
             onChange={update("email")}
-            placeholder="vana@weylume.local"
+            placeholder="vana@T-SocialMK.local"
           />
         </Field>
 

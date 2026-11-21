@@ -1,4 +1,4 @@
-import { Sparkles, UserPlus } from "lucide-react";
+import { Info, UserPlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/config/routes";
 import { formatPercent, formatScore } from "@/shared/lib/format";
@@ -43,7 +43,7 @@ export function SuggestionCard({ candidate, onAddFriend, onDismiss }: Suggestion
 
         <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5 text-xs">
           <div className="font-medium text-slate-800 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+            <Info className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
             <span>{candidate.reason}</span>
           </div>
           <div className="grid grid-cols-3 gap-1 pt-1 text-[11px] text-slate-500">

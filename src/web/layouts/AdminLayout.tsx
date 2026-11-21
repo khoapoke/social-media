@@ -1,6 +1,6 @@
 import {
+  BarChart3,
   ClipboardList,
-  Cpu,
   FileWarning,
   Globe,
   LayoutDashboard,
@@ -30,7 +30,7 @@ const NAV_GROUPS = [
   },
   {
     heading: "Dữ liệu lớn & Học máy",
-    items: [{ to: ROUTES.admin.research, label: "Nghiên cứu PySpark & ML", Icon: Cpu, end: false }],
+    items: [{ to: ROUTES.admin.research, label: "Nghiên cứu PySpark & ML", Icon: BarChart3, end: false }],
   },
 ] as const;
 
@@ -55,7 +55,7 @@ export function AdminLayout() {
     <div className="flex flex-col h-full">
       <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800">
         <Link to={ROUTES.admin.dashboard} onClick={() => setSidebarOpen(false)}>
-          <BrandLogo variant="inverse" title="Weylume" subtitle="Admin Console" />
+          <BrandLogo variant="inverse" title="T-SocialMK" subtitle="Admin Console" />
         </Link>
         <button
           type="button"
@@ -146,7 +146,7 @@ export function AdminLayout() {
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-slate-900">Trung tâm Quản trị Weylume</span>
+              <span className="text-sm font-bold text-slate-900">Trung tâm Quản trị T-SocialMK</span>
               <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
                 ADMIN
               </span>

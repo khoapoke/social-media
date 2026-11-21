@@ -1,4 +1,4 @@
-import { ShieldCheck, Sparkles, UserCheck, type LucideIcon } from "lucide-react";
+import { ShieldCheck, UserCheck, UserPlus, type LucideIcon } from "lucide-react";
 
 interface DemoAccount {
   identifier: string;
@@ -28,7 +28,7 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
     password: "User@123456",
     name: "Nguyễn Thành Tân (@newbie_an)",
     tag: "User • Cold-Start (0 bạn)",
-    Icon: Sparkles,
+    Icon: UserPlus,
     hoverClass: "hover:bg-emerald-50 hover:border-emerald-300",
     iconClass: "text-emerald-600",
     tagClass: "bg-emerald-100 text-emerald-700",

@@ -1,4 +1,4 @@
-import { Sparkles, UserPlus } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "@/shared/config/routes";
 import { useAsync, useNotice } from "@/shared/hooks";
@@ -32,7 +32,7 @@ export function MiniSuggestionsWidget() {
     <Card className="shadow-xs space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-indigo-600" />
+          <Users className="w-4 h-4 text-indigo-600" />
           <h2 className="font-bold text-sm text-slate-900">Gợi ý kết bạn đồ thị</h2>
         </div>
         <Link to={ROUTES.friends} className="text-xs font-semibold text-indigo-600 hover:underline">

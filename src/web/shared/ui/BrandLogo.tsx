@@ -10,7 +10,7 @@ interface BrandLogoProps {
   variant?: "default" | "inverse";
 }
 
-export function BrandLogo({ title = "Weylume", subtitle, size = "md", variant = "default" }: BrandLogoProps) {
+export function BrandLogo({ title = "T-SocialMK", subtitle, size = "md", variant = "default" }: BrandLogoProps) {
   const large = size === "lg";
   const inverse = variant === "inverse";
   return (
