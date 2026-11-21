@@ -7,10 +7,14 @@ import { NotFoundError } from "../../shared/errors/AppError.js";
 export interface ResearchBundle {
   generated_at: string;
   seed: number;
+  dataset_id?: string;
+  dataset_label?: string;
+  dataset_source?: Record<string, unknown>;
   engine: string;
   medallion_etl: Record<string, unknown>;
   link_prediction: {
     model: string;
+    model_version?: string;
     selected_c: number;
     feature_names: string[];
     feature_weights: Record<string, number>;
@@ -18,6 +22,7 @@ export interface ResearchBundle {
     test_metrics: Record<string, Record<string, number>>;
     serving: {
       top_k: number;
+      sampled_nodes_count?: number;
       total_recommendations: number;
       coverage_ratio: number;
       recommendations_by_node: Record<string, Array<Record<string, unknown>>>;
@@ -59,21 +64,27 @@ export class ResearchService {
 
     if (!bundle) {
       throw new NotFoundError(
-        "Chưa có gói dữ liệu nghiên cứu (research-bundle.json). Hãy chạy PySpark pipeline (--mode synthetic)."
+        "Chưa có gói dữ liệu nghiên cứu (research-bundle.json). Hãy chạy PySpark pipeline (--mode facebook hoặc --mode synthetic)."
       );
     }
 
     const availableNodes = Object.keys(
       bundle.link_prediction.serving.recommendations_by_node ?? {}
-    ).map(Number);
+    )
+      .map(Number)
+      .sort((a, b) => a - b);
 
     return {
       generatedAt: bundle.generated_at,
       seed: bundle.seed,
+      datasetId: bundle.dataset_id ?? "synthetic_graph",
+      datasetLabel: bundle.dataset_label ?? "Synthetic Social Graph",
+      datasetSource: bundle.dataset_source ?? null,
       engine: bundle.engine,
       medallionEtl: bundle.medallion_etl,
       linkPrediction: {
         model: bundle.link_prediction.model,
+        modelVersion: bundle.link_prediction.model_version ?? "logreg-6feat-v1",
         selectedC: bundle.link_prediction.selected_c,
         featureNames: bundle.link_prediction.feature_names,
         featureWeights: bundle.link_prediction.feature_weights,
@@ -81,6 +92,8 @@ export class ResearchService {
         testMetrics: bundle.link_prediction.test_metrics,
         serving: {
           topK: bundle.link_prediction.serving.top_k,
+          sampledNodesCount:
+            bundle.link_prediction.serving.sampled_nodes_count ?? availableNodes.length,
           totalRecommendations: bundle.link_prediction.serving.total_recommendations,
           coverageRatio: bundle.link_prediction.serving.coverage_ratio,
           availableNodes,
@@ -146,7 +159,7 @@ export class ResearchService {
   }
 
   async getNeo4jSyncStatus() {
-    const [syncFile, liveDbRes] = await Promise.all([
+    const [syncFile, liveDbRes, liveRecsRes, liveUsersRes] = await Promise.all([
       this.readJsonFile<Record<string, unknown>>("neo4j-sync-status.json"),
       runReadQuery(
         `
@@ -164,9 +177,68 @@ export class ResearchService {
         RETURN mlRecommendedEdges, lastRecUpdatedAt, mlScoredUsers, mlFlaggedUsers, lastScoredAt
         `
       ),
+      runReadQuery(
+        `
+        MATCH (u:User)-[r:ML_RECOMMENDED]->(v:User)
+        WHERE r.rank <= 5
+        RETURN u.id AS sourceId, u.username AS sourceUsername, u.displayName AS sourceDisplayName,
+               v.id AS targetId, v.username AS targetUsername, v.displayName AS targetDisplayName,
+               r.score AS score, r.rank AS rank, r.modelVersion AS modelVersion,
+               COUNT { (u)-[:FRIENDS]-(:User)-[:FRIENDS]-(v) } AS mutualFriendCount
+        ORDER BY u.displayName ASC, r.rank ASC
+        LIMIT 120
+        `
+      ),
+      runReadQuery(
+        `
+        MATCH (u:User)
+        WHERE u.role <> 'ADMIN'
+        RETURN u.id AS id, u.username AS username, u.displayName AS displayName,
+               u.status AS status,
+               u.mlAnomalyScore AS mlAnomalyScore,
+               u.mlAnomalyFlag AS mlAnomalyFlag,
+               u.mlScoredAt AS mlScoredAt,
+               COUNT { (u)-[:FRIENDS]-(:User) } AS friendCount,
+               COUNT { (u)-[:AUTHORED]->(:Post { status: 'ACTIVE' }) } AS postCount,
+               COUNT { (u)-[:ML_RECOMMENDED]->(:User) } AS mlRecCount
+        ORDER BY coalesce(u.mlAnomalyScore, -1.0) DESC, u.displayName ASC
+        `
+      ),
     ]);
 
     const rec = liveDbRes.records[0];
+
+    const liveRecommendations = liveRecsRes.records.map((r) => ({
+      source: {
+        id: String(r.get("sourceId")),
+        username: String(r.get("sourceUsername")),
+        displayName: String(r.get("sourceDisplayName")),
+      },
+      target: {
+        id: String(r.get("targetId")),
+        username: String(r.get("targetUsername")),
+        displayName: String(r.get("targetDisplayName")),
+      },
+      score: toNumber(r.get("score")),
+      rank: toNumber(r.get("rank")),
+      modelVersion: String(r.get("modelVersion") ?? ""),
+      mutualFriendCount: toNumber(r.get("mutualFriendCount")),
+    }));
+
+    const liveUserScores = liveUsersRes.records.map((r) => ({
+      id: String(r.get("id")),
+      username: String(r.get("username")),
+      displayName: String(r.get("displayName")),
+      status: String(r.get("status") ?? "ACTIVE"),
+      mlAnomalyScore: r.get("mlAnomalyScore") !== null ? toNumber(r.get("mlAnomalyScore")) : null,
+      mlAnomalyFlag:
+        typeof r.get("mlAnomalyFlag") === "boolean" ? Boolean(r.get("mlAnomalyFlag")) : null,
+      mlScoredAt: toIsoString(r.get("mlScoredAt")),
+      friendCount: toNumber(r.get("friendCount")),
+      postCount: toNumber(r.get("postCount")),
+      mlRecCount: toNumber(r.get("mlRecCount")),
+    }));
+
     return {
       liveNeo4jState: {
         mlRecommendedEdges: toNumber(rec?.get("mlRecommendedEdges")),
@@ -176,6 +248,8 @@ export class ResearchService {
         lastScoredAt: toIsoString(rec?.get("lastScoredAt")),
       },
       lastBatchReport: syncFile,
+      liveRecommendations,
+      liveUserScores,
     };
   }
 }
