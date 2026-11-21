@@ -12,7 +12,10 @@ from src.generators.synthetic_data import (
     generate_synthetic_graph_raw,
 )
 from src.models.anomaly_detection import train_and_evaluate_anomaly_detection
-from src.models.link_prediction import train_and_evaluate_link_prediction
+from src.models.link_prediction import (
+    apply_pretrained_link_prediction,
+    train_and_evaluate_link_prediction,
+)
 from src.spark_session import build_spark_session
 
 
@@ -138,3 +141,17 @@ def test_models_reproducibility_and_quality(spark, tmp_path: Path):
     ad2 = train_and_evaluate_anomaly_detection(feat_df, actors, n_estimators=200, seed=42)
     assert ad1["test_metrics"] == ad2["test_metrics"]
     assert ad1["test_metrics"]["f1_score"] >= 0.85
+
+    # Kiểm chứng áp dụng (transfer) model đã train sang một đồ thị ứng dụng nhỏ (giống Neo4j)
+    small_nodes = list(range(8))
+    small_edges = [(0, 1), (0, 2), (1, 2), (1, 3), (2, 3), (3, 4), (4, 5), (5, 6), (4, 6), (6, 7)]
+    transferred = apply_pretrained_link_prediction(
+        nodes=small_nodes,
+        edges=small_edges,
+        model_artifact=lp1["model_artifact"],
+        seed=42,
+        top_k_serve=5,
+    )
+    assert transferred["mode"] == "transfer_from_pretrained"
+    assert transferred["serving"]["total_recommendations"] > 0
+    assert transferred["serving"]["coverage_ratio"] == 1.0

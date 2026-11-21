@@ -115,8 +115,10 @@ npm run dev
 ### Big Data & ML (`analytics/` — chạy qua Docker Spark)
 | Lệnh | Mô tả |
 | :--- | :--- |
-| `npm run analytics:synthetic` | Chạy PySpark Medallion ETL + Logistic Regression + Isolation Forest trên bộ chuẩn cố định seed → xuất `analytics/data/output/research-bundle.json` |
-| `npm run analytics:sync` | Xuất snapshot từ Neo4j thật → chạy PySpark & ML → ghi ngược `[:ML_RECOMMENDED]` & `mlAnomalyScore` vào Neo4j |
+| `npm run analytics:facebook` | Chạy PySpark Medallion ETL + Logistic Regression trên bộ chuẩn **Stanford SNAP Facebook (4.039 đỉnh, 88.234 cạnh)** + Isolation Forest → xuất `research-bundle.json` & lưu trọng số `link-prediction-model.json` |
+| `npm run analytics:sync` | Xuất snapshot từ Neo4j thật → áp dụng mô hình đã huấn luyện từ Facebook (`logreg-facebook-6feat-v1`) + Isolation Forest → ghi ngược `[:ML_RECOMMENDED]` & `mlAnomalyScore` vào Neo4j |
+| `npm run analytics:all` | Chạy trọn luồng 2 bước: `facebook` → `neo4j-sync` |
+| `npm run analytics:synthetic` | Chạy chế độ dự phòng trên đồ thị tổng hợp 48 nút cố định seed |
 | `npm run analytics:test` | Chạy bộ kiểm thử tự động `pytest` trong container PySpark |
 
 > Muốn chạy `analytics/` bằng Python `.venv` cục bộ thay vì Docker, xem hướng dẫn tại [analytics/README.md](./analytics/README.md).

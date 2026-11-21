@@ -6,12 +6,20 @@ paths:
   gold_dir: data/gold
   output_dir: data/output
 
+datasets:
+  facebook_snap:
+    url: "https://snap.stanford.edu/data/facebook_combined.txt.gz"
+    max_serve_nodes: 100
+    max_eval_sources: 300
+    max_neg_samples: 25000
+
 link_prediction:
   num_nodes: 48
   observed_ratio: 0.70
   c_grid: [0.01, 0.1, 1.0, 10.0]
   top_k_serve: 10
   model_version: "logreg-6feat-v1"
+  facebook_model_version: "logreg-facebook-6feat-v1"
 
 anomaly_detection:
   n_estimators: 200

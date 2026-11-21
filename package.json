@@ -23,8 +23,10 @@
     "build": "npm run build:api && npm run build:web",
     "start": "node ./dist/api/server.js",
     "seed": "tsx ./src/api/db/neo4j/seed.ts",
+    "analytics:facebook": "docker compose --profile spark run --rm analytics python -m src.pipeline --mode facebook",
     "analytics:synthetic": "docker compose --profile spark run --rm analytics python -m src.pipeline --mode synthetic",
     "analytics:sync": "docker compose --profile spark run --rm analytics python -m src.pipeline --mode neo4j-sync",
+    "analytics:all": "docker compose --profile spark run --rm analytics python -m src.pipeline --mode all",
     "analytics:test": "docker compose --profile spark run --rm analytics pytest -v",
     "test": "vitest run",
     "test:watch": "vitest"
