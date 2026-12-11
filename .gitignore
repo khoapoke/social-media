@@ -6,6 +6,8 @@ coverage/
 # Local project docs/agent configs
 .agents/
 .archives/
+.claude/
+skills-lock.json
 
 # Neo4j local data
 neo4j-data/
