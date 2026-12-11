@@ -52,7 +52,7 @@ be/
 │   ├── unit/
 │   └── integration/
 │
-└── analytics/                # Big Data & ML (PySpark + Python .venv / Docker)
+└── analytics/                # Data Engineering & ML (PySpark + Python .venv / Docker)
     ├── README.md
     ├── Dockerfile
     ├── requirements.txt

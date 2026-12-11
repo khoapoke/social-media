@@ -1,11 +1,11 @@
 {
-  "name": "weylume-app",
+  "name": "tsocialmk-app",
   "version": "1.0.0",
-  "description": "Weylume - Intelligent Social Network (src/api Express 5 + Neo4j, src/web React + Vite TS, analytics PySpark)",
+  "description": "T-SocialMK - Intelligent Social Network (src/api Express 5 + Neo4j, src/web React + Vite TS, analytics PySpark)",
   "keywords": [
     "social-media",
     "neo4j",
-    "big-data",
+    "data-engineering",
     "pyspark",
     "anomaly-detection",
     "link-prediction"

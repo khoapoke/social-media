@@ -1,4 +1,4 @@
-# Weylume — Intelligent Social Network (Big Data Project)
+# T-SocialMK — Intelligent Social Network
 
 Hệ thống mạng xã hội thông minh sử dụng **Neo4j** làm cơ sở dữ liệu đồ thị chính và **Apache Spark (PySpark)** cho phân tích dữ liệu lớn theo kiến trúc Medallion (Apache Parquet Snappy), tích hợp 2 bài toán cốt lõi:
 1. **Gợi ý kết bạn (Friend Recommendation):** Duyệt đồ thị bậc 2 thời gian thực trên Neo4j (Common Neighbors, Jaccard, Adamic–Adar + Cold-Start) kết hợp mô hình **Logistic Regression** (6 đặc trưng đồ thị).
@@ -10,7 +10,7 @@ Hệ thống mạng xã hội thông minh sử dụng **Neo4j** làm cơ sở d�
 
 - **Backend (`src/api`):** Node.js, Express 5, TypeScript, Neo4j Driver (`neo4j-driver`), Argon2id, JWT (Access/Refresh Rotation), Zod, Vitest, Supertest.
 - **Database:** Neo4j 5.26 Community (Docker).
-- **Big Data & ML (`analytics`):** Python 3.11+, PySpark 3.5, Apache Parquet (Snappy), Scikit-learn, Pytest (hỗ trợ chạy Docker Linux hoặc `.venv`).
+- **Data Engineering & ML (`analytics`):** Python 3.11+, PySpark 3.5, Apache Parquet (Snappy), Scikit-learn, Pytest (hỗ trợ chạy Docker Linux hoặc `.venv`).
 - **Frontend (`src/web`):** React 19, TypeScript, Vite 6, Tailwind CSS v4, React Router 7, Recharts, Lucide Icons (kiến trúc Feature-based đồng bộ `package.json` với Backend).
 
 ---
@@ -49,7 +49,7 @@ Hệ thống mạng xã hội thông minh sử dụng **Neo4j** làm cơ sở d�
 │       ├── shared/           # api/ (auto-refresh 401), ui/, hooks/, lib/, config/, types/
 │       └── features/         # auth, feed, friends, profile, notifications, admin, research
 │
-├── analytics/                # Phân hệ PySpark Big Data & ML (tách môi trường Python riêng)
+├── analytics/                # Phân hệ PySpark Data Engineering & ML (tách môi trường Python riêng)
 │   ├── Dockerfile            # Ảnh Linux Python 3.11 + JRE + PySpark
 │   ├── requirements.txt
 │   ├── config/               # pipeline_config.yaml (seed, hyperparameters, paths)
@@ -76,7 +76,7 @@ Copy-Item .env.example .env   # Chỉnh sửa nếu cần
 docker compose up -d neo4j --wait
 npm run seed
 ```
-- **Neo4j Browser:** `http://localhost:7474` (User: `neo4j` / Password mặc định trong `.env`: `weylume_password_123`)
+- **Neo4j Browser:** `http://localhost:7474` (User: `neo4j` / Password mặc định trong `.env`: `tsocialmk_password_123`)
 
 ### Bước 3: Chạy đồng thời cả Backend API & Giao diện Web
 ```powershell
@@ -90,9 +90,9 @@ npm run dev
 ### Tài khoản mẫu (sau khi `npm run seed`)
 | Vai trò | Email | Username | Mật khẩu |
 | :--- | :--- | :--- | :--- |
-| **ADMIN** | `admin@weylume.local` | `admin` | `Admin@123456` |
-| **USER** | `minhan@weylume.local` | `minhan` | `User@123456` |
-| **USER (Cold-start)** | `newbie@weylume.local` | `newbie_an` | `User@123456` |
+| **ADMIN** | `admin@tsocialmk.local` | `admin` | `Admin@123456` |
+| **USER** | `minhan@tsocialmk.local` | `minhan` | `User@123456` |
+| **USER (Cold-start)** | `newbie@tsocialmk.local` | `newbie_an` | `User@123456` |
 
 ---
 
@@ -112,7 +112,7 @@ npm run dev
 | `npm test` | Chạy toàn bộ Unit & HTTP Integration tests (Vitest + Supertest) |
 | `npm run test:watch` | Chạy Vitest ở chế độ theo dõi liên tục |
 
-### Big Data & ML (`analytics/` — chạy qua Docker Spark)
+### Data Engineering & ML (`analytics/` — chạy qua Docker Spark)
 | Lệnh | Mô tả |
 | :--- | :--- |
 | `npm run analytics:facebook` | Chạy PySpark Medallion ETL + Logistic Regression trên bộ chuẩn **Stanford SNAP Facebook (4.039 đỉnh, 88.234 cạnh)** + Isolation Forest → xuất `research-bundle.json` & lưu trọng số `link-prediction-model.json` |
